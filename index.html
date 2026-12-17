@@ -1,64 +1,133 @@
 
-const CONFIG = {
-  names: ["IFTU", "Gemechu"],
-  dateISO: "2027-01-14T12:00:00",
-  dateLong: "6 Tir 2019 E.C. | 14 January 2027",
-  ceremony: "12:00 PM",
-  reception: "After blessing",
-  venue: "Senaf Hotel",
-  address: "Nekemte, Ethiopia",
-  mapQuery: "Senaf Hotel, Nekemte, Ethiopia",
+<index.html.>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFTU & GEMECHU | Wedding Invitation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fbf7ef;color:#57452f;font-family:Georgia,serif;text-align:center}
+header{padding:55px 20px 35px;background:#f1e8d8}
+h1{font-size:clamp(38px,8vw,65px);color:#a77d39;margin:15px 0}
+h2{color:#a77d39;font-weight:normal}
+p{line-height:1.8}
+.photo{width:90%;max-width:650px;max-height:520px;object-fit:cover;border:7px solid white;box-shadow:0 4px 20px #c9b995;margin:25px auto}
+section{padding:45px 20px;max-width:850px;margin:auto}
+.gold{color:#a77d39}
+.card{background:#fffdf8;padding:25px;margin:18px auto;border:1px solid #dfc99e;border-radius:8px}
+.time{font-size:24px;color:#a77d39}
+footer{background:#f1e8d8;padding:35px}
+</style>
+</head>
+<body>
 
-  storyIntro: "A beautiful beginning to a lifetime together.",
-  story: [
-    {
-      title: "Our special day",
-      caption: "A day to remember",
-      text: "We look forward to celebrating this special day with our family and friends."
-    },
-    {
-      title: "Together forever",
-      caption: "A new chapter",
-      text: "A celebration of love, family and togetherness."
-    },
-    {
-      title: "Our wedding",
-      caption: "14 January 2027",
-      text: "Thank you for sharing this memorable day with us."
-    }
-  ],
+<header>
+<p class="gold">WITH LOVE AND JOY</p>
+<img class="photo" src="DSC02006.jpg" alt="Wedding couple">
+<h1>IFTU & GEMECHU</h1>
+<h2>Our Wedding Invitation</h2>
+<p>We warmly invite you to celebrate our special day with us.</p>
+<p class="gold">6 Tir 2019 E.C.</p>
+<h2>14 January 2027</h2>
+<p>Senaf Hotel · Nekemte, Ethiopia</p>
+</header>
 
-  program: [
-    ["10:00–11:00 AM", "Groom visits the bride's home", "The groom and his family come to bring the bride."],
-    ["11:00 AM", "Bride departs", "The bride leaves with the groom."],
-    ["12:00 PM", "Wedding ceremony", "At Senaf Hotel, Nekemte."],
-    ["After ceremony", "Blessing time", "A special time for blessings."],
-    ["After blessing", "Lunch and celebration", "Enjoy lunch and celebrate together."]
-  ],
+<section>
+<h2>Our Special Day</h2>
+<p>A beautiful beginning to a lifetime together. We look forward to sharing this special moment with our family and friends.</p>
+</section>
 
-  rsvpBy: "",
-  rsvpWhatsApp: "",
-  rsvpPhone: "",
-  telegram: "",
-  thanks: "With love, IFTU & Gemechu.",
-  credit: "",
-  phones: [],
-  social: [],
-  music: "",
-  photos: {
-    cover: "DSC02006.jpg",
-    story: [
-      "DSC02024.jpg",
-      "DSC02040.jpg",
-      "DSC02044.jpg"
-    ],
-    gallery: [
-      "DSC02006.jpg",
-      "DSC02024.jpg",
-      "DSC02040.jpg",
-      "DSC02044.jpg",
-      "DSC02063.jpg"
-    ],
-    final: "DSC02006.jpg"
+<section>
+<h2>Wedding Countdown</h2>
+<div class="card">
+<div id="countdown" class="time">Loading...</div>
+<p>Until our wedding day</p>
+</div>
+</section>
+
+<section>
+<h2>Wedding Programme</h2>
+
+<div class="card">
+<div class="time">10:00 – 11:00 AM</div>
+<h3>Groom Visits the Bride's Home</h3>
+<p>The groom and his family visit the bride's home.</p>
+</div>
+
+<div class="card">
+<div class="time">11:00 AM</div>
+<h3>Bride's Departure</h3>
+<p>The bride departs with the groom.</p>
+</div>
+
+<div class="card">
+<div class="time">12:00 PM</div>
+<h3>Wedding Ceremony</h3>
+<p>At Senaf Hotel, Nekemte.</p>
+</div>
+
+<div class="card">
+<div class="time">After the Ceremony</div>
+<h3>Blessing Time</h3>
+<p>A special time for blessings.</p>
+</div>
+
+<div class="card">
+<div class="time">After the Blessing</div>
+<h3>Lunch and Celebration</h3>
+<p>Enjoy lunch and celebrate together.</p>
+</div>
+</section>
+
+<section>
+<h2>Our Memories</h2>
+<img class="photo" src="DSC02024.jpg" alt="Our memory">
+<img class="photo" src="DSC02040.jpg" alt="Our memory">
+<img class="photo" src="DSC02044.jpg" alt="Our memory">
+<img class="photo" src="DSC02063.jpg" alt="Our memory">
+</section>
+
+<section>
+<h2>Wedding Location</h2>
+<div class="card">
+<h3>Senaf Hotel</h3>
+<p>Nekemte, Ethiopia</p>
+<a href="https://www.google.com/maps/search/?api=1&query=Senaf+Hotel+Nekemte+Ethiopia" target="_blank">Find us on Google Maps</a>
+</div>
+</section>
+
+<footer>
+<h1>IFTU & GEMECHU</h1>
+<p>We look forward to celebrating with you.</p>
+<p>With love ❤️</p>
+</footer>
+
+<script>
+const weddingDate = new Date("2027-01-14T12:00:00").getTime();
+
+function updateCountdown(){
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+  const el = document.getElementById("countdown");
+
+  if(distance <= 0){
+    el.textContent = "Our special day is here!";
+    return;
   }
-};
+
+  const days = Math.floor(distance / (1000*60*60*24));
+  const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+  const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+  const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+  el.textContent = days + " Days · " + hours + " Hours · " +
+                   minutes + " Minutes · " + seconds + " Seconds";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
